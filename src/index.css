@@ -1,0 +1,147 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:      #1a1a1a;
+  --black-deep: #0f0f0d;
+  --tan:        #C19A6B;
+  --tan-light:  #d4b48a;
+  --tan-dark:   #9a7a4e;
+  --tan-pale:   #f5ede0;
+  --cream:      #faf9f6;
+  --cream-mid:  #f0ebe3;
+  --white:      #ffffff;
+  --gray:       #888888;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'Jost', sans-serif;
+  --px: clamp(20px, 5vw, 80px);
+
+  /* Light theme overrides for dark sections */
+  --section-dark:     #f0ebe3;
+  --section-darker:   #e8e0d4;
+  --section-dark-text: #1a1a1a;
+  --section-dark-sub:  rgba(26,26,26,0.55);
+  --section-dark-border: rgba(193,154,107,0.25);
+  --card-dark:        #e4dcd0;
+  --card-dark-hover:  #d9d0c3;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: var(--sans); }
+input, select, textarea { font-family: var(--sans); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--tan); }
+
+/* ── RESPONSIVE UTILITIES ── */
+@media (max-width: 900px) {
+  /* Two column → single column */
+  .two-col {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Footer grid → 2 cols then 1 */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  /* Product preview grid → 2 cols */
+  .product-preview-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Feature grid → 2 cols */
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Section paddings */
+  section {
+    padding-left: var(--px) !important;
+    padding-right: var(--px) !important;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  /* Inner containers */
+  section > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Hero padding */
+  .hero-content {
+    padding-left: var(--px) !important;
+    padding-right: var(--px) !important;
+    padding-top: 140px !important;
+  }
+
+  /* Ticker/banner */
+  .ticker-bar {
+    padding-left: var(--px) !important;
+    padding-right: var(--px) !important;
+    gap: 32px !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+  }
+
+  /* Contact grid */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Export page grids */
+  .export-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  /* Newsletter section */
+  .newsletter-form {
+    flex-direction: column !important;
+  }
+  .newsletter-form input {
+    border-right: 1px solid rgba(193,154,107,0.2) !important;
+    border-bottom: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Footer → single column on very small */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Product grid → single column */
+  .product-preview-grid,
+  .feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── LIGHT THEME: Override text colors in formerly-dark sections ── */
+
+/* Product preview cards in light section */
+.product-preview-grid .product-card-name { color: var(--section-dark-text) !important; }
+.product-preview-grid .product-card-desc { color: var(--section-dark-sub) !important; }
+
+/* Global override: any element inside section-dark colored backgrounds */
+[data-theme="light-section"] h2,
+[data-theme="light-section"] h3,
+[data-theme="light-section"] p,
+[data-theme="light-section"] span,
+[data-theme="light-section"] div {
+  color: var(--section-dark-text);
+}
